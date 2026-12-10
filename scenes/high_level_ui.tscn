@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://b5j18lwrhpjb"]
+
+[ext_resource type="Script" uid="uid://cb7t03bvaywow" path="res://scripts/high_level_ui.gd" id="1_hdndl"]
+
+[node name="HighLevelUI" type="Control" unique_id=6962011]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hdndl")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1257580198]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Server" type="Button" parent="VBoxContainer" unique_id=441056617]
+layout_mode = 2
+text = "Server"
+
+[node name="Client" type="Button" parent="VBoxContainer" unique_id=1576996980]
+layout_mode = 2
+text = "Client"
+
+[node name="ChooseEnemy" type="Button" parent="VBoxContainer/Client" unique_id=915748924]
+layout_mode = 0
+offset_left = 92.0
+offset_top = 37.0
+offset_right = 171.0
+offset_bottom = 68.0
+text = "Enemy"
+
+[node name="ChooseAlly" type="Button" parent="VBoxContainer/Client" unique_id=1692062908]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 40.0
+offset_right = 83.0
+offset_bottom = 71.0
+text = "Ally"
+
+[node name="Label" type="Label" parent="." unique_id=1916732236]
+layout_mode = 0
+offset_left = 377.0
+offset_top = 7.0
+offset_right = 417.0
+offset_bottom = 30.0
+
+[node name="PrintPlayers" type="Button" parent="." unique_id=1393171946]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 5.0
+offset_right = 158.0
+offset_bottom = 32.0
+text = "Print Players?"
+
+[node name="PrintTeams" type="Button" parent="." unique_id=657894314]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 13.0
+offset_right = 228.0
+offset_bottom = 36.0
+text = "Print teams"
+
+[connection signal="pressed" from="VBoxContainer/Server" to="." method="_on_server_pressed"]
+[connection signal="pressed" from="VBoxContainer/Client" to="." method="_on_client_pressed"]
+[connection signal="pressed" from="VBoxContainer/Client/ChooseEnemy" to="." method="_on_choose_enemy_pressed"]
+[connection signal="pressed" from="VBoxContainer/Client/ChooseAlly" to="." method="_on_choose_ally_pressed"]
+[connection signal="pressed" from="PrintPlayers" to="." method="_on_print_players_pressed"]
+[connection signal="pressed" from="PrintTeams" to="." method="_on_team_debug_pressed"]
