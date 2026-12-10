@@ -47,7 +47,25 @@ offset_top = 7.0
 offset_right = 417.0
 offset_bottom = 30.0
 
+[node name="PrintPlayers" type="Button" parent="." unique_id=1393171946]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 5.0
+offset_right = 158.0
+offset_bottom = 32.0
+text = "Print Players?"
+
+[node name="PrintTeams" type="Button" parent="." unique_id=657894314]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 13.0
+offset_right = 228.0
+offset_bottom = 36.0
+text = "Print teams"
+
 [connection signal="pressed" from="VBoxContainer/Server" to="." method="_on_server_pressed"]
 [connection signal="pressed" from="VBoxContainer/Client" to="." method="_on_client_pressed"]
 [connection signal="pressed" from="VBoxContainer/Client/ChooseEnemy" to="." method="_on_choose_enemy_pressed"]
 [connection signal="pressed" from="VBoxContainer/Client/ChooseAlly" to="." method="_on_choose_ally_pressed"]
+[connection signal="pressed" from="PrintPlayers" to="." method="_on_print_players_pressed"]
+[connection signal="pressed" from="PrintTeams" to="." method="_on_team_debug_pressed"]

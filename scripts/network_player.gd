@@ -2,16 +2,19 @@ extends CharacterBody2D
 
 const SPEED = 300.0
 
-@export
-var team_id:String
+#the peer_id of the player controlling it.
+var peer_id
+
 
 func _enter_tree() -> void:
 	#The player has authority on the synchronizer only: it cant control anything else
-	$InputSynchronizer.set_multiplayer_authority(name.to_int())
+	peer_id = name.to_int()
+	GameState.peer_ids.append(peer_id)
+	$InputSynchronizer.set_multiplayer_authority(peer_id)
+	
 
 func _ready():
 	#Setup role choice
-	
 	$Label.text = name
 	
 func _physics_process(_delta:float)->void:
