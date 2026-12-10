@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ug3lhr7vrsjp"]
+
+[node name="AllyScene" type="Node2D" unique_id=888518424]
+
+[node name="Label" type="Label" parent="." unique_id=608361404]
+offset_left = 409.0
+offset_top = 36.0
+offset_right = 733.0
+offset_bottom = 159.0
+text = "ALLY VIEW"

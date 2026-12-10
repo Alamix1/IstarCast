@@ -1,27 +1,16 @@
 [gd_scene format=3 uid="uid://c8d2u3uwdkle"]
 
 [ext_resource type="Script" uid="uid://bthcc6ulv0c3w" path="res://scripts/network_player.gd" id="1_j6rbc"]
-[ext_resource type="Texture2D" uid="uid://ckkdw05uikhr" path="res://icon.svg" id="2_3vexw"]
 [ext_resource type="Script" uid="uid://81ywa7swio35" path="res://scripts/input_synchronizer.gd" id="3_dtrl1"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_5l5im"]
-properties/0/path = NodePath("InputSynchronizer:input_direction")
-properties/0/spawn = true
-properties/0/replication_mode = 1
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_hc1dv"]
-properties/0/path = NodePath(".:position")
-properties/0/spawn = true
-properties/0/replication_mode = 1
 
 [node name="NetworkPlayer" type="CharacterBody2D" unique_id=1122469333]
 position = Vector2(6, -15)
 script = ExtResource("1_j6rbc")
 metadata/_edit_group_ = true
-
-[node name="Icon" type="Sprite2D" parent="." unique_id=1293153338]
-position = Vector2(65, 110)
-texture = ExtResource("2_3vexw")
 
 [node name="InputSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1093018579]
 replication_config = SubResource("SceneReplicationConfig_5l5im")
@@ -29,8 +18,3 @@ script = ExtResource("3_dtrl1")
 
 [node name="ServerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=486842937]
 replication_config = SubResource("SceneReplicationConfig_hc1dv")
-
-[node name="Label" type="Label" parent="." unique_id=1850616685]
-offset_top = 178.0
-offset_right = 194.0
-offset_bottom = 217.0

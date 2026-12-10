@@ -1,10 +1,18 @@
 [gd_scene format=3 uid="uid://dj816e57m5lon"]
 
 [ext_resource type="PackedScene" uid="uid://b5j18lwrhpjb" path="res://scenes/high_level_ui.tscn" id="1_0wfyh"]
+[ext_resource type="Script" uid="uid://bl1qcuk12r25r" path="res://scripts/main.gd" id="1_jyhfs"]
 [ext_resource type="Script" uid="uid://b3c2kcl2wbgct" path="res://scripts/multiplayer_spawner.gd" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://ug3lhr7vrsjp" path="res://scenes/game_scenes/ally_scene.tscn" id="2_tefeu"]
+[ext_resource type="PackedScene" uid="uid://bwnv7qyl8fq1r" path="res://scenes/game_scenes/enemy_scene.tscn" id="3_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://c8d2u3uwdkle" path="res://scenes/network_player.tscn" id="3_sugp2"]
+[ext_resource type="PackedScene" uid="uid://3symice6lo8m" path="res://scenes/game_scenes/board.tscn" id="4_o6xl0"]
 
 [node name="Main" type="Node2D" unique_id=720479190]
+script = ExtResource("1_jyhfs")
+ally_scene_abs = ExtResource("2_tefeu")
+enemy_scene_abs = ExtResource("3_o6xl0")
+board_scene = ExtResource("4_o6xl0")
 
 [node name="HighLevelUI" parent="." unique_id=6962011 instance=ExtResource("1_0wfyh")]
 

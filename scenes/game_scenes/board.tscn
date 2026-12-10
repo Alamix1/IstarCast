@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://3symice6lo8m"]
+
+[ext_resource type="Texture2D" uid="uid://b123fk1vp2tel" path="res://art/plateau.png" id="1_jt2fw"]
+
+[node name="Board" type="Node2D" unique_id=899691592]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1551660263]
+position = Vector2(576, 324)
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("1_jt2fw")
