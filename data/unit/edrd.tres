@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://b3827ymlo7v6b"]
+
+[ext_resource type="Script" uid="uid://bmyes6xvrj0fb" path="res://scripts/unit_data.gd" id="1_rfpjc"]
+
+[resource]
+script = ExtResource("1_rfpjc")
+id = &"edrd"
+display_name = "Equipe de recherche drone"
+detachment = &"ecarlate"
+deplacement = 5
+endurance = 1
+observation = 2
+metadata/_custom_type_script = "uid://bmyes6xvrj0fb"
