@@ -22,6 +22,10 @@ func _on_choose_ally_pressed() -> void:
 
 
 func _on_team_changed(peer_id:int, team_id:String):
+	disable_selected_team_button.rpc(team_id)
+
+@rpc("authority","call_local","reliable")
+func disable_selected_team_button(team_id):
 	if team_id == "enemy":
 		$VBoxContainer/Client/ChooseEnemy.disabled = true
 	elif team_id == "ally":
