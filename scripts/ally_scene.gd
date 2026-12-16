@@ -1,0 +1,16 @@
+extends Control
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	$Money.text = str(GameState.money)
+	$ShowCon/Con.text = str(GameState.connaissance_reg)
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+
+func _on_debug_con_pressed() -> void:
+	GameState.request_add_con.rpc_id(1,1)

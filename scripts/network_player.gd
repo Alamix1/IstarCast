@@ -1,6 +1,5 @@
 extends CharacterBody2D
 
-const SPEED = 300.0
 
 #the id of the multiplayer. controlling it.
 var owner_id

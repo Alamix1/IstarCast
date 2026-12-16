@@ -1,10 +1,60 @@
 [gd_scene format=3 uid="uid://ug3lhr7vrsjp"]
 
-[node name="AllyScene" type="Node2D" unique_id=888518424]
+[ext_resource type="Script" uid="uid://c5r1ob86xqqfb" path="res://scripts/ally_scene.gd" id="1_kw66x"]
 
-[node name="Label" type="Label" parent="." unique_id=608361404]
-offset_left = 409.0
-offset_top = 36.0
-offset_right = 733.0
-offset_bottom = 159.0
+[node name="AllyScene" type="Control" unique_id=1113597144]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kw66x")
+
+[node name="View name" type="Label" parent="." unique_id=608361404]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -40.5
+offset_right = 40.5
+offset_bottom = 23.0
+grow_horizontal = 2
+size_flags_horizontal = 4
 text = "ALLY VIEW"
+horizontal_alignment = 1
+
+[node name="Money" type="Label" parent="." unique_id=1786046276]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 23.0
+grow_horizontal = 0
+
+[node name="ShowCon" type="Button" parent="." unique_id=134487848]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -207.0
+offset_top = -15.5
+offset_bottom = 15.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "Connaissance des régions"
+
+[node name="Con" type="Label" parent="ShowCon" unique_id=17188604]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="DebugCon" type="Button" parent="." unique_id=268037092]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[connection signal="pressed" from="DebugCon" to="." method="_on_debug_con_pressed"]

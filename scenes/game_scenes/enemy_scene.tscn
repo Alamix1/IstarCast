@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://bwnv7qyl8fq1r"]
 
-[node name="EnemyScene" type="Node2D" unique_id=786597261]
+[node name="EnemyScene" type="Control" unique_id=1587951168]
+layout_mode = 3
+anchors_preset = 0
 
 [node name="Label" type="Label" parent="." unique_id=840983783]
+layout_mode = 0
 offset_left = 479.0
 offset_top = 24.0
 offset_right = 588.0

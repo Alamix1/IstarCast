@@ -14,6 +14,13 @@ func _process(delta: float) -> void:
 
 #Changes the scene based on 
 func _on_game_start_recieved():
+	if not multiplayer.is_server():
+		return
+	start_game_ui.rpc()
+	
+
+@rpc("authority","call_local","reliable")
+func start_game_ui():
 	$HighLevelUI.queue_free()
 	var board = board_scene.instantiate()
 	add_child(board)

@@ -14,8 +14,6 @@ ally_scene_abs = ExtResource("2_tefeu")
 enemy_scene_abs = ExtResource("3_o6xl0")
 board_scene = ExtResource("4_o6xl0")
 
-[node name="HighLevelUI" parent="." unique_id=6962011 instance=ExtResource("1_0wfyh")]
-
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=2087499547]
 _spawnable_scenes = PackedStringArray("uid://c8d2u3uwdkle")
 spawn_path = NodePath("../Players")
@@ -23,3 +21,5 @@ script = ExtResource("2_sugp2")
 network_player = ExtResource("3_sugp2")
 
 [node name="Players" type="Node" parent="." unique_id=1335953776]
+
+[node name="HighLevelUI" parent="." unique_id=6962011 instance=ExtResource("1_0wfyh")]
