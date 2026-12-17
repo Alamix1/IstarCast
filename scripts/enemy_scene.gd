@@ -15,7 +15,7 @@ func _ready() -> void:
 #Updates the label and the pawn position from GameState
 func _refresh() -> void:
 	$MovesLabel.text = "Déplacements : %d" % GameState.enemy_moves_left
-	$Pawn.visible = board.in_grid(GameState.enemy_pos)
+	$Pawn.visible = MapData.in_grid(GameState.enemy_pos)
 	$Pawn.global_position = board.cell_to_world(GameState.enemy_pos)
 
 #Left click on a square: ask the server to move there
