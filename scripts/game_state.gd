@@ -85,9 +85,7 @@ func _process(delta: float) -> void:
 ##ENEMY-RELATED INFOS
 #Private: only the server and the enemy player know them (not in SYNCED,
 #otherwise the allies would receive the enemy position).
-const ENEMY_GRID_W := 30
-const ENEMY_GRID_H := 20
-const ENEMY_MOVES_PER_TURN := 8
+var enemy_moves_per_turn := 8
 var enemy_pos := Vector2i(-1, -1)
 var enemy_moves_left := 0
 signal enemy_state_changed
@@ -103,7 +101,7 @@ func get_enemy_peer() -> int:
 func setup_enemy() -> void:
 	var region := randi_range(1, 6)
 	enemy_pos = Vector2i(((region - 1) % 3) * 10 + 5, ((region - 1) / 3) * 10 + 5)
-	enemy_moves_left = ENEMY_MOVES_PER_TURN
+	enemy_moves_left = enemy_moves_per_turn
 	push_enemy_state()
 
 #Server only: sends the enemy data to the enemy player only
@@ -124,9 +122,7 @@ func request_enemy_move(target: Vector2i) -> void:
 	if not multiplayer.is_server(): return
 	if multiplayer.get_remote_sender_id() != get_enemy_peer(): return
 	if turn_stage != "enemy moving" or enemy_moves_left <= 0: return
-	var d := target - enemy_pos
-	if absi(d.x) + absi(d.y) != 1: return #only the 4 adjacent squares
-	if target.x < 0 or target.y < 0 or target.x >= ENEMY_GRID_W or target.y >= ENEMY_GRID_H: return
+	if not MapData.can_move(enemy_pos, target): return	
 	enemy_pos = target
 	enemy_moves_left -= 1
 	push_enemy_state()
