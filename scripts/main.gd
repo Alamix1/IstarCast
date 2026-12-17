@@ -5,7 +5,7 @@ extends Node2D
 @export var board_scene:PackedScene
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	GameState.game_start.connect(_on_game_start_recieved)
+	GameStateSynced.game_start.connect(_on_game_start_recieved)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -26,7 +26,7 @@ func start_game_ui():
 	add_child(board)
 	
 	#team is the team associated to the player that the peer owns.
-	var team = GameState.get_team(multiplayer.get_unique_id())
+	var team = GameStateSynced.get_team(multiplayer.get_unique_id())
 	if team == "ally":
 		var scene = ally_scene_abs.instantiate()
 		add_child(scene)

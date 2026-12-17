@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://ug3lhr7vrsjp"]
+
+[ext_resource type="Script" uid="uid://c5r1ob86xqqfb" path="res://scripts/ally_scene.gd" id="1_kw66x"]
+
+[node name="AllyScene" type="Control" unique_id=1113597144]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kw66x")
+
+[node name="View name" type="Label" parent="." unique_id=608361404]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -40.5
+offset_right = 40.5
+offset_bottom = 23.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+text = "ALLY VIEW"
+horizontal_alignment = 1
+
+[node name="Money" type="Label" parent="." unique_id=1786046276]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 23.0
+grow_horizontal = 0
+
+[node name="ShowCon" type="Button" parent="." unique_id=134487848]
+layout_mode = 1
+offset_left = 880.0
+offset_top = 416.0
+offset_right = 1087.0
+offset_bottom = 447.0
+text = "Connaissance des régions"
+
+[node name="Con" type="Label" parent="ShowCon" unique_id=17188604]
+layout_mode = 1
+offset_left = 88.0
+offset_top = -96.0
+offset_right = 128.0
+offset_bottom = -73.0
+
+[node name="AddCon" type="Button" parent="." unique_id=1936456219]
+layout_mode = 0
+offset_left = 992.0
+offset_top = 120.0
+offset_right = 1070.0
+offset_bottom = 151.0
+text = "Add con?"
+
+[connection signal="pressed" from="ShowCon" to="." method="_on_show_con_pressed"]
+[connection signal="pressed" from="AddCon" to="." method="_on_add_con_pressed"]

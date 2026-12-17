@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 HighLevelNetworkHandler="*uid://cnv1vnrun68dd"
 GameState="*uid://dd3xljc37knhl"
 MapData="*uid://b5eypfvgbbxej"
+GameStateSynced="*uid://diwkruu030c2a"
 
 [display]
 
