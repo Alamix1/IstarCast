@@ -85,7 +85,7 @@ func _process(delta: float) -> void:
 ##ENEMY-RELATED INFOS
 #Private: only the server and the enemy player know them (not in SYNCED,
 #otherwise the allies would receive the enemy position).
-var ENEMY_MOVES_PER_TURN := 8
+var enemy_moves_per_turn := 8
 var enemy_pos := Vector2i(-1, -1)
 var enemy_moves_left := 0
 signal enemy_state_changed
@@ -101,7 +101,7 @@ func get_enemy_peer() -> int:
 func setup_enemy() -> void:
 	var region := randi_range(1, 6)
 	enemy_pos = Vector2i(((region - 1) % 3) * 10 + 5, ((region - 1) / 3) * 10 + 5)
-	enemy_moves_left = ENEMY_MOVES_PER_TURN
+	enemy_moves_left = enemy_moves_per_turn
 	push_enemy_state()
 
 #Server only: sends the enemy data to the enemy player only
